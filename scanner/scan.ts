@@ -21,7 +21,10 @@ async function scanCollege(browser: Browser, college: College): Promise<CollegeR
 
   try {
     const page = await context.newPage();
-    const response = await page.goto(college.url, { waitUntil: 'load', timeout: 60_000 });
+    const response = await page.goto(college.url, {
+      waitUntil: 'domcontentloaded',
+      timeout: 45_000,
+    });
 
     // A blocked visit still shows a page. Scanning that page would say nothing
     // about the college's site, so we stop and record the reason instead.
@@ -29,7 +32,10 @@ async function scanCollege(browser: Browser, college: College): Promise<CollegeR
       throw new Error(`The site answered with status ${response?.status() ?? 'unknown'}.`);
     }
 
-    // Give menus and banners that load late a moment to appear.
+    // Wait for images and scripts too, but do not give up on the whole page
+    // because one slow file (an ad or a tracker, for example) never finishes.
+    await page.waitForLoadState('load', { timeout: 20_000 }).catch(() => {});
+    // Give menus and banners that appear late a moment to show up.
     await page.waitForTimeout(3_000);
 
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
