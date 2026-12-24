@@ -1,0 +1,37 @@
+# Scans the college home pages and saves the results in the repo.
+# To run it by hand: Actions tab > Scan colleges > Run workflow.
+name: Scan colleges
+
+on:
+  workflow_dispatch:
+  # Also re-scan when the scanner changes on a working branch.
+  push:
+    branches-ignore: [main]
+    paths: ['scanner/**', '.github/workflows/scan.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-${{ github.ref }}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run scan
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/results.json
+          git commit -m "Update scan results"
+          git push
