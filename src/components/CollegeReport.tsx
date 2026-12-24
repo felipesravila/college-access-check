@@ -25,7 +25,8 @@ export function CollegeReport({ college, keyboardTest }: Props) {
     <article className="report" aria-labelledby="report-title">
       <h2 id="report-title" ref={heading} tabIndex={-1}>{college.name}</h2>
       <p className="scan-date">
-        <a href={college.url}>Home page</a> checked on {formatDate(college.scannedAt)}
+        <a href={college.url}>Home page</a>{' '}
+        {college.status === 'scanned' ? 'checked' : 'scan tried'} on {formatDate(college.scannedAt)}
       </p>
 
       {college.status === 'scanned' ? (
