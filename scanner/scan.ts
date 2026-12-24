@@ -1,6 +1,6 @@
 // Opens each college's home page in a real browser, runs the axe-core
 // accessibility checks on it, and saves the results for the website.
-// Run it with: npm run scan
+// Run it on your computer with: npm run scan
 
 import { writeFile } from 'node:fs/promises';
 import { AxeBuilder } from '@axe-core/playwright';
