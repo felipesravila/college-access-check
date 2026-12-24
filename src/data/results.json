@@ -1,0 +1,87 @@
+{
+  "axeVersion": "4.14.1",
+  "colleges": [
+    {
+      "id": "anne-arundel",
+      "name": "Anne Arundel Community College",
+      "url": "https://www.aacc.edu/",
+      "status": "scanned",
+      "scannedAt": "2026-12-24T20:38:59.657Z",
+      "finalUrl": "https://www.aacc.edu/",
+      "pageTitle": "Home - Anne Arundel Community College",
+      "checksPassed": 30,
+      "checksNeedingReview": 1,
+      "problems": [
+        {
+          "rule": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "elements": 2,
+          "example": ".calendar-section__button"
+        }
+      ]
+    },
+    {
+      "id": "frederick",
+      "name": "Frederick Community College",
+      "url": "https://www.frederick.edu/",
+      "status": "scanned",
+      "scannedAt": "2026-12-24T20:39:04.584Z",
+      "finalUrl": "https://www.frederick.edu/",
+      "pageTitle": "Frederick Community College | FCC",
+      "checksPassed": 26,
+      "checksNeedingReview": 2,
+      "problems": []
+    },
+    {
+      "id": "howard",
+      "name": "Howard Community College",
+      "url": "https://www.howardcc.edu/",
+      "status": "could-not-scan",
+      "scannedAt": "2026-12-24T20:39:08.829Z",
+      "reason": "page.goto: Timeout 60000ms exceeded."
+    },
+    {
+      "id": "montgomery",
+      "name": "Montgomery College",
+      "url": "https://www.montgomerycollege.edu/",
+      "status": "scanned",
+      "scannedAt": "2026-12-24T20:40:08.867Z",
+      "finalUrl": "https://www.montgomerycollege.edu/",
+      "pageTitle": "Montgomery College | Montgomery College, Maryland",
+      "checksPassed": 26,
+      "checksNeedingReview": 2,
+      "problems": []
+    },
+    {
+      "id": "prince-georges",
+      "name": "Prince George's Community College",
+      "url": "https://www.pgcc.edu/",
+      "status": "scanned",
+      "scannedAt": "2026-12-24T20:40:14.623Z",
+      "finalUrl": "https://www.pgcc.edu/",
+      "pageTitle": "Prince George's Community College",
+      "checksPassed": 22,
+      "checksNeedingReview": 3,
+      "problems": [
+        {
+          "rule": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+          "elements": 1,
+          "example": "#chat-button"
+        },
+        {
+          "rule": "aria-hidden-focus",
+          "impact": "serious",
+          "help": "ARIA hidden element must not be focusable or contain focusable elements",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+          "elements": 1,
+          "example": ".main-nav__dropdown"
+        }
+      ]
+    }
+  ]
+}
